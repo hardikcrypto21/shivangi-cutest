@@ -198,6 +198,51 @@ main.show{display:block;animation:pageIn .9s ease both}
   .coupons{grid-template-columns:1fr}
   .gcard.wide{grid-column:span 2}
 }
+
+/* VIRUS PRANK */
+#virus{position:fixed;inset:0;z-index:160;background:rgba(60,20,40,.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px}
+#virus.show{display:flex}
+.virus-card{width:min(420px,94vw);background:#fff;border-radius:28px;padding:26px 20px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.25);border:4px solid #ffb3cf;animation:popIn .35s cubic-bezier(.2,1.3,.5,1)}
+@keyframes popIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.virus-card .v-emo{font-size:56px;line-height:1}
+.virus-card h4{font-family:var(--font);font-size:30px;margin:8px 0 6px;color:var(--pink2);font-weight:800}
+.virus-card p{margin:0 0 14px;color:var(--soft);font-weight:700;line-height:1.5}
+.vbar{height:22px;background:#ffeaf2;border-radius:999px;overflow:hidden;border:2px solid #ffd3e4}
+.vfill{height:100%;width:0%;background:linear-gradient(90deg,#ff8fba,#ff4f93,#c9a7ff);border-radius:999px;transition:width .25s}
+.vstatus{font-family:var(--hand);font-size:24px;color:var(--pink2);margin-top:10px;min-height:34px}
+.vbtn{margin-top:12px}
+
+/* RUNAWAY */
+.love-ask{background:#fff;border-radius:30px;padding:28px 20px;box-shadow:var(--shadow);border:3px solid #ffdceb;text-align:center;max-width:640px;margin:0 auto}
+.love-ask h4{font-family:var(--font);font-size:clamp(30px,7vw,44px);margin:0 0 8px;font-weight:800;line-height:1.1}
+.love-ask p{margin:0 0 16px;color:var(--soft);font-weight:700}
+.ask-arena{position:relative;height:220px;border-radius:24px;background:linear-gradient(180deg,#fff7fb,#fff1f7);border:2px dashed #ffd0e2;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:20px}
+#yesBtn{border:none;background:linear-gradient(135deg,#ff7eb0,#ff3f86);color:#fff;font-family:var(--font);font-size:28px;font-weight:800;padding:16px 34px;border-radius:999px;cursor:pointer;box-shadow:0 12px 28px rgba(255,79,147,.35);transition:transform .2s, font-size .2s;z-index:2}
+#noBtn{border:2px solid #e6d0da;background:#fff;color:#a88a97;font-family:var(--font);font-size:20px;font-weight:800;padding:12px 26px;border-radius:999px;cursor:pointer;position:absolute;right:18%;top:58%;transition:left .12s, top .12s, transform .12s;z-index:3;touch-action:none}
+#yesMsg{margin-top:14px;min-height:40px;font-size:22px;font-weight:800;color:var(--pink2);line-height:1.4}
+
+/* HEART GAME */
+.game-card{background:#fff;border-radius:30px;padding:22px 18px;box-shadow:var(--shadow);border:3px solid #ffe3ef;max-width:680px;margin:0 auto;text-align:center}
+.game-stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.gstat{background:#fff6fa;border:2px solid #ffdbea;color:var(--pink2);font-family:var(--font);font-weight:800;padding:8px 14px;border-radius:999px;font-size:16px}
+#gameArea{position:relative;height:340px;border-radius:24px;background:linear-gradient(180deg,#fff1f8 0%,#ffe8f2 50%,#fff8ec 100%);overflow:hidden;border:2px solid #ffd6e7;touch-action:manipulation}
+.falling-heart{position:absolute;font-size:34px;cursor:pointer;user-select:none;transform:translate(-50%,-50%);transition:transform .08s;filter:drop-shadow(0 6px 10px rgba(255,79,147,.25))}
+.falling-heart:active{transform:translate(-50%,-50%) scale(1.3)}
+#gameOverlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:rgba(255,246,251,.72);backdrop-filter:blur(2px);padding:20px}
+#gameOverlay h4{font-family:var(--font);font-size:34px;margin:0;color:var(--pink2);font-weight:800}
+#gameOverlay p{margin:0;color:var(--soft);font-weight:700;font-size:16px;line-height:1.5}
+#gameSecret{display:none;margin-top:14px;background:linear-gradient(180deg,#fff,#fff5fa);border:2px dashed #ffb9d4;border-radius:20px;padding:18px 16px;font-size:18px;font-weight:800;color:var(--ink);line-height:1.6}
+#gameSecret .big{display:block;font-family:var(--hand);font-size:32px;color:var(--pink2);margin-top:6px}
+
+/* WHEEL */
+.wheel-wrap{max-width:680px;margin:0 auto;text-align:center}
+.wheel-card{background:#fff;border-radius:30px;padding:24px 18px;box-shadow:var(--shadow);border:3px solid #efe2ff}
+.wheel-stage{position:relative;width:min(340px,84vw);margin:0 auto 16px}
+.wheel-pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:34px;z-index:5;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+#wheelCanvas{width:100%;height:auto;display:block;border-radius:50%;box-shadow:0 14px 30px rgba(90,61,74,.15);border:8px solid #fff;outline:4px solid #ffd9ea}
+.spin-btn{margin-top:6px}
+#wheelResult{margin-top:16px;min-height:56px;font-family:var(--font);font-size:24px;font-weight:800;color:var(--pink2);line-height:1.35;padding:0 10px}
+
 </style>
 </head>
 <body>
@@ -407,6 +452,78 @@ main.show{display:block;animation:pageIn .9s ease both}
     </div>
   </section>
 
+
+  <!-- CRAZY 1: CUTE VIRUS -->
+  <section class="section reveal">
+    <div class="sec-head">
+      <div class="tag">⚠️ VERY SERIOUS ALERT ⚠️</div>
+      <h3>Oh no, <span class="hl">Shivangi</span>!!</h3>
+      <p>My system detected something dangerous on your face...</p>
+    </div>
+    <div style="text-align:center">
+      <button class="cute-btn" id="virusBtn">Scan Shivangi for cuteness 🧪</button>
+    </div>
+  </section>
+
+  <!-- CRAZY 2: RUNAWAY NO -->
+  <section class="section reveal">
+    <div class="sec-head">
+      <div class="tag">IMPORTANT QUESTION</div>
+      <h3>Be honest, <span class="hl">Shivangi</span> 😌</h3>
+      <p>Choose wisely. (The NO button is a little shy.)</p>
+    </div>
+    <div class="love-ask">
+      <h4>Do you love me? 🥺</h4>
+      <p>there is only one correct answer btw</p>
+      <div class="ask-arena" id="askArena">
+        <button id="yesBtn">YES 💖</button>
+        <button id="noBtn">NO 🙄</button>
+      </div>
+      <div id="yesMsg"></div>
+    </div>
+  </section>
+
+  <!-- CRAZY 3: HEART GAME -->
+  <section class="section reveal">
+    <div class="sec-head">
+      <div class="tag">MINI GAME TIME</div>
+      <h3>Catch my <span class="hl">hearts!</span></h3>
+      <p>Catch 25 hearts to unlock a secret message. Ready, Shivangi?</p>
+    </div>
+    <div class="game-card">
+      <div class="game-stats">
+        <div class="gstat">Score: <span id="gScore">0</span>/25</div>
+        <div class="gstat">Time: <span id="gTime">20</span>s</div>
+      </div>
+      <div id="gameArea">
+        <div id="gameOverlay">
+          <h4>Catch the hearts 💘</h4>
+          <p>Tap the falling hearts before they disappear!<br>Get 25 to unlock a secret.</p>
+          <button class="cute-btn" id="startGame" style="font-size:20px;padding:12px 24px">Start game 🎮</button>
+        </div>
+      </div>
+      <div id="gameSecret"><span>🔓 SECRET UNLOCKED!</span><span class="big">Shivangi, you just stole my heart… but joke’s on you, it was already yours. 💗</span></div>
+    </div>
+  </section>
+
+  <!-- CRAZY 4: LOVE WHEEL -->
+  <section class="section reveal">
+    <div class="sec-head">
+      <div class="tag">SPIN THE WHEEL</div>
+      <h3>Wheel of <span class="hl">Love</span> 🎡</h3>
+      <p>Spin it and whatever it lands on… I HAVE to do. Deal?</p>
+    </div>
+    <div class="wheel-wrap">
+      <div class="wheel-card">
+        <div class="wheel-stage">
+          <div class="wheel-pointer">📍</div>
+          <canvas id="wheelCanvas" width="700" height="700"></canvas>
+        </div>
+        <button class="cute-btn spin-btn" id="spinBtn" style="font-size:22px;padding:12px 28px">SPINNN 🎡</button>
+        <div id="wheelResult">Spin the wheel, Shivangi 😌</div>
+      </div>
+    </div>
+  </section>
   <!-- QUIZ -->
   <section class="section reveal">
     <div class="sec-head">
@@ -715,6 +832,221 @@ document.getElementById('foreverBtn').addEventListener('click',()=>{
   fCount++;
   if(fCount>=2) document.getElementById('foreverBtn').textContent="YES AGAINNN 💞";
 });
+
+/* ============ VIRUS PRANK ============ */
+const virusOverlay=document.createElement('div');
+virusOverlay.id='virus';
+virusOverlay.innerHTML=`<div class="virus-card">
+  <div class="v-emo" id="vEmo">🚨</div>
+  <h4 id="vTitle">WARNING!!</h4>
+  <p id="vText">Dangerous levels of CUTENESS detected on <b>Shivangi</b>!</p>
+  <div class="vbar"><div class="vfill" id="vFill"></div></div>
+  <div class="vstatus" id="vStatus">scanning...</div>
+  <button class="cute-btn vbtn" id="vClose" style="display:none;font-size:20px;padding:12px 24px">okay I accept I’m cute 😌</button>
+</div>`;
+document.body.appendChild(virusOverlay);
+document.getElementById('virusBtn').addEventListener('click',()=>{
+  virusOverlay.classList.add('show');
+  const fill=document.getElementById('vFill');
+  const status=document.getElementById('vStatus');
+  const close=document.getElementById('vClose');
+  const emo=document.getElementById('vEmo');
+  const title=document.getElementById('vTitle');
+  const text=document.getElementById('vText');
+  close.style.display='none';
+  fill.style.width='0%';
+  title.textContent='WARNING!!'; emo.textContent='🚨';
+  text.innerHTML='Dangerous levels of CUTENESS detected on <b>Shivangi</b>!';
+  const steps=[
+    [10,'scanning face...'],
+    [25,'cuteness found 😳'],
+    [45,'too much pretty... system lagging'],
+    [70,'installing hugs.exe 🤗'],
+    [90,'downloading kisses... 💋'],
+    [99,'ERROR: CUTENESS OVERLOAD 💥'],
+    [100,'CUTE VIRUS INSTALLED SUCCESSFULLY 💖']
+  ];
+  let i=0;
+  const timer=setInterval(()=>{
+    if(i>=steps.length){ clearInterval(timer);
+      emo.textContent='💘'; title.textContent='INFECTED!!';
+      text.innerHTML='<b>Shivangi</b> has officially infected my heart with permanent love.';
+      close.style.display='inline-block';
+      megaBurst();
+      return;
+    }
+    fill.style.width=steps[i][0]+'%'; status.textContent=steps[i][1];
+    if(steps[i][0]>=70) burst(innerWidth/2,innerHeight/2,20);
+    i++;
+  },650);
+});
+document.getElementById('vClose').addEventListener('click',()=>virusOverlay.classList.remove('show'));
+function megaBurst(){
+  burst(innerWidth*0.5,innerHeight*0.4,160);
+  setTimeout(()=>burst(innerWidth*0.2,innerHeight*0.3,80),200);
+  setTimeout(()=>burst(innerWidth*0.8,innerHeight*0.3,80),350);
+  setTimeout(()=>burst(innerWidth*0.5,innerHeight*0.2,100),500);
+}
+
+/* ============ RUNAWAY NO ============ */
+const noBtn=document.getElementById('noBtn');
+const yesBtn=document.getElementById('yesBtn');
+const arena=document.getElementById('askArena');
+const yesMsg=document.getElementById('yesMsg');
+let yesScale=1, noDodges=0;
+function moveNo(){
+  const a=arena.getBoundingClientRect();
+  const bw=noBtn.offsetWidth, bh=noBtn.offsetHeight;
+  const maxX=Math.max(10,a.width-bw-10);
+  const maxY=Math.max(10,a.height-bh-10);
+  const x=10+Math.random()*maxX;
+  const y=10+Math.random()*maxY;
+  noBtn.style.left=x+'px'; noBtn.style.top=y+'px'; noBtn.style.right='auto';
+  noDodges++;
+  yesScale=Math.min(2.2, yesScale+0.12);
+  yesBtn.style.transform=`scale(${yesScale})`;
+  const lines=["hey! that button is shy 🙈","nope, try again 😌","are you sureeee? 🥺","the NO button said bye bye","just press YES already 😭","you can't escape love 💘","YES is looking really good rn","okay this is getting funny 😂"];
+  yesMsg.textContent=lines[Math.min(noDodges-1,lines.length-1)];
+  if(noDodges>5) noBtn.textContent=["NO?","pls no 😭","stoppp","ok fine.. NO","hehe no"][Math.min(noDodges-6,4)];
+  if(noDodges>8){ noBtn.style.transform='scale(.7)'; noBtn.style.opacity='.7'; }
+  if(noDodges>12){ noBtn.textContent="ok YES 😳"; noBtn.style.background='#ffe6ef'; }
+}
+noBtn.addEventListener('mouseenter',moveNo);
+noBtn.addEventListener('touchstart',(e)=>{e.preventDefault(); moveNo();},{passive:false});
+noBtn.addEventListener('click',(e)=>{e.preventDefault(); if(noDodges>12){ yesBtn.click(); } else { moveNo(); }});
+yesBtn.addEventListener('click',()=>{
+  yesMsg.innerHTML="YAYYYYY!! I KNEW IT 😭💖<br><span style='font-family:var(--hand);font-size:28px'>Shivangi loves me. This is the best day ever.</span>";
+  megaBurst();
+  noBtn.style.display='none';
+  yesBtn.textContent="YESSS 💞";
+  yesBtn.style.transform='scale(1.2)';
+});
+
+/* ============ HEART CATCH GAME ============ */
+let gScore=0,gTime=20,gTimer=null,gSpawn=null,gRunning=false;
+const gArea=document.getElementById('gameArea');
+const gScoreEl=document.getElementById('gScore');
+const gTimeEl=document.getElementById('gTime');
+const gOverlay=document.getElementById('gameOverlay');
+const gSecret=document.getElementById('gameSecret');
+
+function spawnHeart(){
+  if(!gRunning) return;
+  const h=document.createElement('div');
+  h.className='falling-heart';
+  h.textContent=['💖','💗','💘','💕','💝','💞'][Math.floor(Math.random()*6)];
+  const size=28+Math.random()*22;
+  h.style.fontSize=size+'px';
+  h.style.left=(10+Math.random()*80)+'%';
+  h.style.top='-30px';
+  gArea.appendChild(h);
+  let y=-30; const speed=1.6+Math.random()*2.2; const drift=(Math.random()-.5)*0.8;
+  const fall=setInterval(()=>{
+    if(!gRunning){ clearInterval(fall); h.remove(); return; }
+    y+=speed; h.style.top=y+'px';
+    h.style.left=`calc(${h.style.left} + ${drift}px)`;
+    if(y > gArea.clientHeight+40){ clearInterval(fall); h.remove(); }
+  },20);
+  h.addEventListener('pointerdown',(e)=>{
+    e.preventDefault();
+    if(!gRunning) return;
+    gScore++; gScoreEl.textContent=gScore;
+    burst(h.getBoundingClientRect().left, h.getBoundingClientRect().top, 10);
+    h.remove(); clearInterval(fall);
+    if(gScore>=25) winGame();
+  });
+}
+function startGame(){
+  gScore=0; gTime=20; gRunning=true; gSecret.style.display='none';
+  gScoreEl.textContent='0'; gTimeEl.textContent='20';
+  gOverlay.style.display='none';
+  gArea.querySelectorAll('.falling-heart').forEach(h=>h.remove());
+  gSpawn=setInterval(spawnHeart, 450);
+  gTimer=setInterval(()=>{
+    gTime--; gTimeEl.textContent=gTime;
+    if(gTime<=0) endGame();
+  },1000);
+}
+function endGame(){
+  gRunning=false; clearInterval(gTimer); clearInterval(gSpawn);
+  gArea.querySelectorAll('.falling-heart').forEach(h=>h.remove());
+  gOverlay.style.display='flex';
+  gOverlay.innerHTML=`<h4>Time's up! ⏰</h4><p>You caught <b>${gScore}</b> hearts.<br>${gScore>=25?'AMAZING!':'So close! Try again cutie 😚'}</p><button class="cute-btn" id="startGame2" style="font-size:20px;padding:12px 24px">Play again 🎮</button>`;
+  document.getElementById('startGame2').addEventListener('click',startGame);
+}
+function winGame(){
+  gRunning=false; clearInterval(gTimer); clearInterval(gSpawn);
+  gArea.querySelectorAll('.falling-heart').forEach(h=>h.remove());
+  gOverlay.style.display='flex';
+  gOverlay.innerHTML=`<h4>YOU WON!! 🏆💖</h4><p>You caught ${gScore} hearts!<br>Okay wow, heart thief 😭</p><button class="cute-btn" id="startGame2" style="font-size:20px;padding:12px 24px">Play again 🎮</button>`;
+  document.getElementById('startGame2').addEventListener('click',startGame);
+  gSecret.style.display='block';
+  megaBurst();
+}
+document.getElementById('startGame').addEventListener('click',startGame);
+
+/* ============ LOVE WHEEL ============ */
+const wheelItems=[
+  "1 BIG hug from me 🤗",
+  "Shivangi is ALWAYS right 👑",
+  "I owe you chocolate 🍫",
+  "Send me a cute selfie rn 📸",
+  "Movie night — you pick 🎬",
+  "I do whatever you say for 10 mins 😌",
+  "Unlimited kisses coupon 💋",
+  "You get a forehead kiss 🥺"
+];
+const wCanvas=document.getElementById('wheelCanvas');
+const wctx=wCanvas.getContext('2d');
+const wColors=['#ffb3cf','#ffdca8','#d7c4ff','#bfeee0','#ffc9b8','#f7b8d8','#ffe7a1','#cde7ff'];
+let wAngle=0, wSpinning=false;
+function drawWheel(){
+  const cx=350,cy=350,r=340, n=wheelItems.length, arc=Math.PI*2/n;
+  wctx.clearRect(0,0,700,700);
+  for(let i=0;i<n;i++){
+    const a=wAngle + i*arc;
+    wctx.beginPath(); wctx.moveTo(cx,cy); wctx.arc(cx,cy,r,a,a+arc); wctx.closePath();
+    wctx.fillStyle=wColors[i%wColors.length]; wctx.fill();
+    wctx.strokeStyle='#fff'; wctx.lineWidth=4; wctx.stroke();
+    wctx.save(); wctx.translate(cx,cy); wctx.rotate(a+arc/2);
+    wctx.textAlign='right'; wctx.fillStyle='#6a4a5a'; wctx.font='bold 26px Nunito';
+    let label=wheelItems[i]; if(label.length>22) label=label.slice(0,20)+'…';
+    wctx.fillText(label, r-28, 10);
+    wctx.restore();
+  }
+  // center
+  wctx.beginPath(); wctx.arc(cx,cy,54,0,Math.PI*2); wctx.fillStyle='#fff'; wctx.fill();
+  wctx.strokeStyle='#ffb3cf'; wctx.lineWidth=6; wctx.stroke();
+  wctx.fillStyle='#ff4f93'; wctx.font='bold 28px Baloo 2'; wctx.textAlign='center'; wctx.textBaseline='middle';
+  wctx.fillText('LOVE',cx,cy);
+}
+drawWheel();
+function spinWheel(){
+  if(wSpinning) return;
+  wSpinning=true;
+  document.getElementById('wheelResult').textContent='spinning... 🤞';
+  const extra=Math.PI*2*(5+Math.random()*4);
+  const target=wAngle+extra;
+  const start=wAngle; const dur=4200; const t0=performance.now();
+  function frame(now){
+    const t=Math.min(1,(now-t0)/dur);
+    const ease=1-Math.pow(1-t,4);
+    wAngle=start + (target-start)*ease;
+    drawWheel();
+    if(t<1) requestAnimationFrame(frame);
+    else {
+      wSpinning=false;
+      const n=wheelItems.length; const arc=Math.PI*2/n;
+      // pointer at top (-PI/2)
+      const norm=(( -Math.PI/2 - wAngle ) % (Math.PI*2) + Math.PI*2) % (Math.PI*2);
+      const idx=Math.floor(norm/arc)%n;
+      document.getElementById('wheelResult').innerHTML='You got: <br><span style="font-size:28px">'+wheelItems[idx]+'</span>';
+      burst(innerWidth/2, wCanvas.getBoundingClientRect().top+150, 80);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+document.getElementById('spinBtn').addEventListener('click',spinWheel);
 </script>
 </body>
 </html>
