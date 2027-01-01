@@ -215,7 +215,7 @@ main.show{display:block;animation:pageIn .9s ease both}
     <h1>Hieee <span class="name">Shivangi!</span></h1>
     <p>I made a tiny little corner of the internet<br>just for you. It’s cute, silly & full of love.</p>
     <button class="cute-btn" id="enterBtn">Open your surprise 🎁</button>
-    <div class="entry-sub">(made with 100% love and 0% chill)</div>
+    <div class="entry-sub">(turn your volume up for a surprise 🎶)</div>
   </div>
 </div>
 
@@ -499,52 +499,25 @@ function animate(){
   if(pieces.length) animId=requestAnimationFrame(animate); else {animId=null; ctx.clearRect(0,0,innerWidth,innerHeight);}
 }
 
-/* ============ MUSIC (simple cute melody) ============ */
-let audioCtx=null, musicOn=false, musicTimer=null, noteIndex=0;
-const melody=[
-  {n:523.25,d:.22},{n:659.25,d:.22},{n:783.99,d:.22},{n:1046.5,d:.35},
-  {n:987.77,d:.2},{n:783.99,d:.25},{n:659.25,d:.35},
-  {n:587.33,d:.22},{n:698.46,d:.22},{n:880,d:.22},{n:1046.5,d:.35},
-  {n:987.77,d:.2},{n:880,d:.25},{n:783.99,d:.45},
-  {n:523.25,d:.2},{n:659.25,d:.2},{n:783.99,d:.2},{n:880,d:.25},{n:783.99,d:.2},{n:659.25,d:.45}
-];
-function playNote(freq,dur){
-  if(!audioCtx) return;
-  const t=audioCtx.currentTime;
-  const o=audioCtx.createOscillator();
-  const g=audioCtx.createGain();
-  o.type='sine'; o.frequency.setValueAtTime(freq,t);
-  const o2=audioCtx.createOscillator(); const g2=audioCtx.createGain();
-  o2.type='triangle'; o2.frequency.setValueAtTime(freq*2,t); g2.gain.setValueAtTime(0.0001,t);
-  g2.gain.exponentialRampToValueAtTime(0.03,t+.02); g2.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-  g.gain.setValueAtTime(0.0001,t);
-  g.gain.exponentialRampToValueAtTime(0.12,t+.02);
-  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-  o.connect(g); o2.connect(g2); g.connect(audioCtx.destination); g2.connect(audioCtx.destination);
-  o.start(t); o2.start(t); o.stop(t+dur+.05); o2.stop(t+dur+.05);
-}
-function scheduleMusic(){
-  if(!musicOn) return;
-  const step=melody[noteIndex%melody.length];
-  playNote(step.n,step.d*1.6);
-  noteIndex++;
-  musicTimer=setTimeout(scheduleMusic, step.d*1000*1.25);
-}
+/* ============ MUSIC (your song) ============ */
+const bgm = new Audio('assets/song.mp3');
+bgm.loop = true;
+bgm.volume = 0.75;
+let musicOn = false;
 function startMusic(){
-  try{
-    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-    if(audioCtx.state==='suspended') audioCtx.resume();
-    musicOn=true; document.getElementById('musicBtn').classList.add('playing');
+  bgm.play().then(()=>{
+    musicOn=true;
+    document.getElementById('musicBtn').classList.add('playing');
     document.getElementById('musicLabel').textContent='music on';
-    clearTimeout(musicTimer); scheduleMusic();
-  }catch(e){}
+  }).catch(()=>{});
 }
 function stopMusic(){
-  musicOn=false; clearTimeout(musicTimer);
+  bgm.pause();
+  musicOn=false;
   document.getElementById('musicBtn').classList.remove('playing');
   document.getElementById('musicLabel').textContent='music off';
 }
-document.getElementById('musicBtn').addEventListener('click',()=>{musicOn?stopMusic():startMusic()});
+document.getElementById('musicBtn').addEventListener('click',()=>{musicOn?stopMusic():startMusic();});
 
 /* ============ ENTRY ============ */
 const entry=document.getElementById('entry');
@@ -605,7 +578,7 @@ document.getElementById('meterMax').addEventListener('click',()=>{
 const lb=document.getElementById('lightbox');
 const lbMedia=document.getElementById('lbMedia');
 const lbCap=document.getElementById('lbCap');
-function closeLb(){ lb.classList.remove('show'); lbMedia.innerHTML=''; }
+function closeLb(){ lb.classList.remove('show'); lbMedia.innerHTML=''; if(musicOn) bgm.play().catch(()=>{}); }
 document.getElementById('lbClose').addEventListener('click',closeLb);
 lb.addEventListener('click',(e)=>{ if(e.target===lb) closeLb(); });
 document.querySelectorAll('.gcard').forEach(card=>{
@@ -615,7 +588,10 @@ document.querySelectorAll('.gcard').forEach(card=>{
     const cap=card.dataset.cap||'';
     lbCap.textContent=cap;
     if(type==='video'){
+      bgm.pause();
       lbMedia.innerHTML=`<video src="${src}" controls autoplay playsinline style="width:100%;max-height:74vh;border-radius:20px;background:#000"></video>`;
+      const v=lbMedia.querySelector('video');
+      if(v){ v.addEventListener('pause',()=>{ if(musicOn) bgm.play().catch(()=>{}); }); v.addEventListener('ended',()=>{ if(musicOn) bgm.play().catch(()=>{}); }); }
     }else{
       lbMedia.innerHTML=`<img src="${src}" alt="Shivangi">`;
     }
