@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For Shivangi 💖 | The Cutest Website Ever</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff6fb;
+  --pink:#ff6fa5;
+  --pink2:#ff4f93;
+  --hot:#ff3f86;
+  --lilac:#c9a7ff;
+  --lav:#efe6ff;
+  --butter:#ffe38a;
+  --butter2:#fff3bf;
+  --mint:#aeead7;
+  --peach:#ffd6c9;
+  --ink:#5a3d4a;
+  --soft:#8a6f7b;
+  --card:#ffffff;
+  --shadow:0 14px 34px rgba(255,111,165,.16);
+  --shadow2:0 10px 24px rgba(90,61,74,.1);
+  --round:28px;
+  --font:'Baloo 2',cursive;
+  --body:'Nunito',system-ui,-apple-system,sans-serif;
+  --hand:'Gaegu',cursive;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--bg);overflow-x:hidden;min-height:100vh}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 10% 10%, #ffe1ef 0, transparent 28%),
+    radial-gradient(circle at 88% 12%, #efe6ff 0, transparent 30%),
+    radial-gradient(circle at 80% 82%, #fff1b8 0, transparent 28%),
+    radial-gradient(circle at 15% 85%, #dff7ef 0, transparent 28%),
+    radial-gradient(circle at 50% 45%, #fff 0, transparent 55%);
+}
+.stickers{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.stickers span{position:absolute;font-size:24px;opacity:.35;animation:floaty linear infinite}
+@keyframes floaty{0%{transform:translateY(110vh) rotate(-10deg);opacity:0}10%{opacity:.45}90%{opacity:.35}100%{transform:translateY(-12vh) rotate(18deg);opacity:0}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:120}
+
+.topbar{position:fixed;top:12px;right:12px;z-index:90;display:none;gap:8px}
+.topbar.show{display:flex}
+.pill{border:2px solid #ffd0e1;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);color:var(--pink2);font-family:var(--font);font-size:15px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer;box-shadow:0 6px 16px rgba(255,111,165,.18);display:flex;align-items:center;gap:6px}
+.pill .n{display:inline-block}
+.pill.playing .n{animation:bob 1s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-3px) rotate(10deg)}}
+
+/* ENTRY */
+#entry{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(180deg,#fff1f7 0%,#fff8ec 50%,#f3efff 100%);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1),visibility .9s}
+#entry.gone{opacity:0;transform:scale(1.08) translateY(-20px);visibility:hidden;pointer-events:none}
+.entry-card{width:min(430px,94vw);background:#fff;border-radius:36px;padding:28px 22px 26px;text-align:center;box-shadow:0 24px 60px rgba(255,111,165,.22);border:3px solid #ffe0ec;position:relative;overflow:visible}
+.entry-card .badge{position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(-3deg);background:var(--butter);color:#a06a00;font-family:var(--font);font-weight:800;font-size:16px;padding:8px 18px;border-radius:999px;border:2px solid #ffd86a;white-space:nowrap;box-shadow:0 8px 18px rgba(255,211,90,.35)}
+.big-heart{font-size:68px;line-height:1;display:inline-block;animation:heartbeat 1.5s ease-in-out infinite;filter:drop-shadow(0 8px 18px rgba(255,79,147,.25))}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}60%{transform:scale(1)}}
+.entry-card h1{font-family:var(--font);font-size:clamp(42px,10vw,58px);line-height:.95;margin:10px 0 6px;color:var(--ink);font-weight:800}
+.entry-card h1 .name{color:var(--pink2);display:inline-block;transform:rotate(-2deg)}
+.entry-card p{font-size:17px;color:var(--soft);margin:0 0 20px;line-height:1.5;font-weight:600}
+.cute-btn{border:none;background:linear-gradient(135deg,#ff7eb0,#ff4f93);color:#fff;font-family:var(--font);font-size:24px;font-weight:800;padding:14px 30px;border-radius:999px;cursor:pointer;box-shadow:0 12px 28px rgba(255,79,147,.35);transition:transform .2s,box-shadow .2s}
+.cute-btn:hover{transform:translateY(-3px) scale(1.02)}
+.cute-btn:active{transform:scale(.96)}
+.entry-sub{font-family:var(--hand);font-size:20px;color:#b07a96;margin-top:14px;transform:rotate(-2deg)}
+
+main{position:relative;z-index:2;display:none;max-width:860px;margin:0 auto;padding:24px 16px 100px}
+main.show{display:block;animation:pageIn .9s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(26px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+.hero{text-align:center;padding:34px 8px 10px}
+.mini{display:inline-block;background:#fff;border:2px dashed #ffb9d3;color:var(--pink2);font-family:var(--font);font-weight:800;font-size:16px;padding:7px 18px;border-radius:999px;transform:rotate(-2deg);box-shadow:0 6px 14px rgba(255,111,165,.1)}
+.hero h2{font-family:var(--font);font-size:clamp(40px,9vw,68px);line-height:.98;margin:16px 0 10px;font-weight:800}
+.hero h2 .name{color:var(--pink2);position:relative;display:inline-block}
+.hero h2 .name::after{content:"";position:absolute;left:-2%;right:-2%;bottom:6px;height:14px;background:rgba(255,227,138,.8);border-radius:10px;z-index:-1}
+.hero p{font-size:18px;color:var(--soft);margin:0;font-weight:700;line-height:1.6}
+.scroll-hint{margin-top:22px;font-family:var(--hand);font-size:24px;color:var(--pink);animation:bounce 1.8s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+.section{margin:28px 0}
+.sec-head{text-align:center;margin:10px 0 20px}
+.sec-head .tag{display:inline-block;font-family:var(--font);font-weight:800;font-size:14px;letter-spacing:.5px;color:#a06a00;background:var(--butter2);border:2px solid #ffe38a;padding:5px 14px;border-radius:999px;margin-bottom:8px}
+.sec-head h3{font-family:var(--font);font-size:clamp(34px,7.5vw,52px);line-height:1;margin:0;color:var(--ink);font-weight:800}
+.sec-head h3 .hl{color:var(--pink2)}
+.sec-head p{margin:8px 0 0;color:var(--soft);font-size:16px;font-weight:700}
+/* meter */
+.meter-card{background:#fff;border-radius:var(--round);padding:26px 22px;box-shadow:var(--shadow);border:3px solid #ffe3ef;max-width:620px;margin:0 auto}
+.meter-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;font-family:var(--font);font-weight:800;color:var(--pink2);font-size:18px}
+.meter-track{height:30px;background:#ffeaf2;border-radius:999px;overflow:visible;position:relative;border:2px solid #ffd3e4}
+.meter-fill{height:100%;width:8%;background:linear-gradient(90deg,#ff9ec0,#ff5f9a,#ff3f86);border-radius:999px;position:relative;transition:width .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 6px 16px rgba(255,79,147,.35)}
+.meter-fill::after{content:"💗";position:absolute;right:-14px;top:50%;transform:translateY(-55%);font-size:26px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.1))}
+.meter-status{margin-top:14px;min-height:54px;text-align:center;font-size:18px;font-weight:800;color:var(--ink);line-height:1.4}
+.meter-status small{display:block;font-family:var(--hand);font-size:22px;color:var(--pink);font-weight:400;margin-top:2px}
+.meter-btns{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn-soft{border:none;background:var(--lav);color:#7a5bb3;font-family:var(--font);font-weight:800;font-size:16px;padding:12px 20px;border-radius:999px;cursor:pointer;box-shadow:0 6px 14px rgba(201,167,255,.25);transition:transform .2s}
+.btn-soft:active{transform:scale(.96)}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gcard{background:#fff;border-radius:24px;padding:10px 10px 12px;box-shadow:var(--shadow2);cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;border:2px solid #fff;position:relative}
+.gcard:nth-child(3n+1){transform:rotate(-2.2deg)}
+.gcard:nth-child(3n+2){transform:rotate(1.8deg)}
+.gcard:nth-child(3n){transform:rotate(-1deg)}
+.gcard:hover,.gcard:focus-visible{transform:rotate(0) translateY(-6px) scale(1.02);box-shadow:0 20px 40px rgba(255,111,165,.2);z-index:3}
+.gcard .pic{aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#ffeaf2;position:relative}
+.gcard .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.gcard:hover .pic img{transform:scale(1.04)}
+.gcard .cap{font-family:var(--hand);font-size:22px;text-align:center;margin-top:8px;color:var(--ink);line-height:1.1;font-weight:700}
+.gcard .sticker{position:absolute;top:-10px;right:8px;font-size:24px;z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.1));transform:rotate(12deg)}
+.gcard.wide{grid-column:span 2;transform:rotate(-.8deg)}
+.gcard.wide .pic{aspect-ratio:16/10}
+.play-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;background:rgba(255,255,255,.92);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--pink2);font-size:24px;box-shadow:0 8px 20px rgba(0,0,0,.18);padding-left:4px}
+.vid-tag{position:absolute;left:10px;top:10px;background:rgba(90,61,74,.72);color:#fff;font-family:var(--font);font-weight:800;font-size:11px;padding:5px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+
+/* lightbox */
+#lightbox{position:fixed;inset:0;z-index:140;background:rgba(53,30,42,.82);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
+#lightbox.show{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.lb-inner{width:min(460px,100%);text-align:center;position:relative}
+.lb-inner img,.lb-inner video{width:100%;max-height:74vh;object-fit:contain;border-radius:20px;background:#1a1016;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.lb-cap{font-family:var(--hand);font-size:30px;color:#fff;margin-top:10px;font-weight:700}
+.lb-x{position:absolute;top:-14px;right:-6px;width:42px;height:42px;border-radius:50%;border:none;background:#fff;color:var(--pink2);font-size:26px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:2}
+
+/* reasons */
+.reasons-wrap{max-width:620px;margin:0 auto}
+.reason-bubble{background:#fff;border:3px solid #ffdceb;border-radius:30px;padding:28px 22px;box-shadow:var(--shadow);text-align:center;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.reason-bubble::before{content:"";position:absolute;bottom:-16px;left:50%;transform:translateX(-50%) rotate(45deg);width:28px;height:28px;background:#fff;border-right:3px solid #ffdceb;border-bottom:3px solid #ffdceb}
+.reason-num{font-family:var(--font);font-weight:800;font-size:14px;color:#c08ab0;margin-bottom:8px;letter-spacing:.5px}
+.reason-text{font-family:var(--font);font-size:clamp(26px,5.8vw,36px);line-height:1.2;font-weight:800;color:var(--ink)}
+.reason-text .emo{display:block;font-size:34px;margin-bottom:6px}
+.reason-actions{display:flex;justify-content:center;gap:10px;margin-top:26px;flex-wrap:wrap}
+
+/* coupons */
+.coupons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.coupon{background:#fff;border-radius:22px;padding:20px 14px;text-align:center;box-shadow:var(--shadow2);border:2px dashed #ffcfe2;position:relative;transition:transform .25s,opacity .3s;cursor:pointer}
+.coupon:hover{transform:translateY(-4px) rotate(-1deg)}
+.coupon .c-emo{font-size:34px;display:block;margin-bottom:6px}
+.coupon h4{font-family:var(--font);font-size:20px;margin:0 0 4px;color:var(--ink);font-weight:800;line-height:1.1}
+.coupon p{margin:0;font-size:13px;color:var(--soft);font-weight:700;line-height:1.4}
+.coupon .stamp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font);font-weight:800;font-size:28px;color:var(--pink2);transform:rotate(-18deg) scale(.7);opacity:0;transition:all .3s;pointer-events:none;text-shadow:0 2px 0 #fff}
+.coupon.used{opacity:.75}
+.coupon.used .stamp{opacity:.85;transform:rotate(-18deg) scale(1)}
+.coupon.used h4,.coupon.used p,.coupon.used .c-emo{opacity:.35}
+
+/* open when */
+.letters{display:grid;grid-template-columns:1fr;gap:12px;max-width:640px;margin:0 auto}
+.letter{background:#fff;border-radius:20px;box-shadow:var(--shadow2);overflow:hidden;border:2px solid #ffe6ef}
+.letter-head{padding:16px 18px;font-family:var(--font);font-weight:800;font-size:20px;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.letter-head .left{display:flex;align-items:center;gap:10px}
+.letter-head .arr{color:var(--pink);font-size:18px;transition:transform .3s}
+.letter.open .arr{transform:rotate(180deg)}
+.letter-body{max-height:0;overflow:hidden;transition:max-height .45s ease, padding .3s ease;padding:0 18px;background:linear-gradient(180deg,#fff9fc,#fff)}
+.letter.open .letter-body{max-height:260px;padding:0 18px 18px}
+.letter-body p{margin:0;font-size:16px;line-height:1.7;color:#6a5560;font-weight:600}
+.letter-body .sig{font-family:var(--hand);font-size:24px;color:var(--pink2);margin-top:10px}
+
+/* quiz */
+.quiz-card{background:#fff;border-radius:var(--round);padding:24px 20px;box-shadow:var(--shadow);border:3px solid #efe2ff;max-width:640px;margin:0 auto}
+.qcount{font-family:var(--font);font-weight:800;color:#9a7fd1;font-size:14px;margin-bottom:8px}
+.qtext{font-family:var(--font);font-size:clamp(24px,5.5vw,32px);font-weight:800;line-height:1.2;margin-bottom:18px;color:var(--ink)}
+.qopts{display:grid;gap:10px}
+.qopt{border:2px solid #f0e6ff;background:#fbf8ff;color:var(--ink);font-family:var(--body);font-size:16px;font-weight:800;padding:14px 16px;border-radius:16px;cursor:pointer;text-align:left;transition:transform .15s,background .2s,border-color .2s}
+.qopt:hover{transform:translateY(-2px);border-color:#d8c4ff}
+.qopt.good{background:#eafaf3;border-color:#9ad8be;color:#2f7a5f}
+.qopt.bad{background:#fff0f4;border-color:#ffbfd5;color:#c44f78}
+.qfeedback{min-height:52px;margin-top:14px;font-size:17px;font-weight:800;color:var(--pink2);line-height:1.4;text-align:center}
+.qnext{display:none;margin:10px auto 0}
+
+/* final */
+.final-card{background:linear-gradient(180deg,#fff,#fff6fa);border:3px solid #ffdceb;border-radius:34px;padding:30px 22px;text-align:center;box-shadow:var(--shadow);max-width:660px;margin:0 auto;position:relative;overflow:hidden}
+.final-card h3{font-family:var(--font);font-size:clamp(34px,8vw,52px);margin:0 0 10px;line-height:1;font-weight:800}
+.final-card h3 .name{color:var(--pink2)}
+.final-card p{font-size:17px;line-height:1.75;color:#6a5560;font-weight:700;margin:0 0 14px}
+.final-card .big{font-family:var(--hand);font-size:34px;color:var(--pink2);margin:10px 0 18px;line-height:1.2}
+.sig-name{font-family:var(--hand);font-size:32px;color:var(--pink2);margin-top:10px}
+.again{margin-top:18px;background:none;border:none;color:#b07a96;font-family:var(--font);font-weight:800;font-size:16px;text-decoration:underline;cursor:pointer}
+.footer{text-align:center;padding:30px 10px 10px;color:#b69aa8;font-weight:700;font-size:14px}
+
+.pop-heart{position:fixed;pointer-events:none;z-index:130;font-size:24px;animation:popUp 1.2s ease forwards}
+@keyframes popUp{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(-50%,-140px) scale(1.4);opacity:0}}
+
+@media (max-width:560px){
+  .gallery{gap:12px}
+  .gcard{padding:8px 8px 10px}
+  .gcard .cap{font-size:19px}
+  .coupons{grid-template-columns:1fr 1fr;gap:10px}
+  .coupon{padding:16px 10px}
+  .coupon h4{font-size:17px}
+  .reason-bubble{padding:24px 16px}
+}
+@media (max-width:390px){
+  .coupons{grid-template-columns:1fr}
+  .gcard.wide{grid-column:span 2}
+}
+</style>
+</head>
+<body>
+<div class="stickers" id="stickers"></div>
+<canvas id="confetti"></canvas>
+<div class="topbar" id="topbar">
+  <button class="pill" id="musicBtn"><span class="n">🎵</span><span id="musicLabel">music</span></button>
+</div>
+
+<!-- ENTRY -->
+<div id="entry">
+  <div class="entry-card">
+    <div class="badge">⚠️ Warning: too much cuteness</div>
+    <div class="big-heart">💗</div>
+    <h1>Hieee <span class="name">Shivangi!</span></h1>
+    <p>I made a tiny little corner of the internet<br>just for you. It’s cute, silly & full of love.</p>
+    <button class="cute-btn" id="enterBtn">Open your surprise 🎁</button>
+    <div class="entry-sub">(made with 100% love and 0% chill)</div>
+  </div>
+</div>
+
+<main id="main">
+  <section class="hero reveal">
+    <div class="mini">✨ a website made only for Shivangi ✨</div>
+    <h2>Happy New Year,<br><span class="name">Shivangi!</span> 💖</h2>
+    <p>Welcome to the official <b>Shivangi Fan Club</b>.<br>Population: me. Role: obsessed. Vibe: forever.</p>
+    <div class="scroll-hint">scroll down for the cuteness ↓</div>
+  </section>
+
+  <!-- METER -->
+  <section class="section reveal">
+    <div class="sec-head">
+      <div class="tag">SCIENTIFIC EXPERIMENT</div>
+      <h3>The <span class="hl">Shivangi</span> Cuteness Meter</h3>
+      <p>Scientists (me) are still confused how you’re THIS cute.</p>
+    </div>
+    <div class="meter-card">
+      <div class="meter-row"><span>cuteness level</span><span id="meterPct">8%</span></div>
+      <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
+      <div class="meter-status" id="meterStatus">Currently: cute. <small>(tap below, it gets serious)</small></div>
+      <div class="meter-btns">
+        <button class="btn-soft" id="meterBtn">Measure cuteness 📏</button>
+        <button class="btn-soft" id="meterMax" style="background:#ffe9f2;color:#d95f8d">MAXIMUM CUTENESS 🚨</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section reveal">
+    <div class="sec-head">
+      <div class="tag">THE SHIVANGI GALLERY</div>
+      <h3>Proof that <span class="hl">angels</span> exist</h3>
+      <p>Tap any photo or video to see it bigger (and fall in love again).</p>
+    </div>
+    <div class="gallery" id="gallery">
+      <div class="gcard reveal" data-type="img" data-src="assets/p1.jpg" data-cap="Cuteness level: illegal 🚔">
+        <span class="sticker">✨</span>
+        <div class="pic"><img src="assets/p1.jpg" alt="Shivangi" loading="lazy"></div>
+        <div class="cap">cuteness level: illegal 🚔</div>
+      </div>
+      <div class="gcard reveal" data-type="img" data-src="assets/p2.jpg" data-cap="My favourite human 🥺">
+        <span class="sticker">💗</span>
+        <div class="pic"><img src="assets/p2.jpg" alt="Shivangi" loading="lazy"></div>
+        <div class="cap">my favourite human 🥺</div>
+      </div>
+      <div class="gcard reveal wide" data-type="video" data-src="assets/v1.mp4" data-poster="assets/v1s.jpg" data-cap="Main character energy 🎬">
+        <span class="sticker">🎬</span>
+        <div class="pic">
+          <img src="assets/v1s.jpg" alt="Shivangi video" loading="lazy">
+          <span class="vid-tag">▶ VIDEO</span>
+          <div class="play-badge">▶</div>
+        </div>
+        <div class="cap">main character energy (tap to play) 🎬</div>
+      </div>
+      <div class="gcard reveal" data-type="img" data-src="assets/p3.jpg" data-cap="How are you REAL?? 😭">
+        <span class="sticker">🧸</span>
+        <div class="pic"><img src="assets/p3.jpg" alt="Shivangi" loading="lazy"></div>
+        <div class="cap">how are you REAL?? 😭</div>
+      </div>
+      <div class="gcard reveal" data-type="img" data-src="assets/p4.jpg" data-cap="Pretty pretty prettyyy 💅">
+        <span class="sticker">🌸</span>
+        <div class="pic"><img src="assets/p4.jpg" alt="Shivangi" loading="lazy"></div>
+        <div class="cap">pretty pretty prettyyy 💅</div>
+      </div>
+      <div class="gcard reveal" data-type="video" data-src="assets/v2.mp4" data-poster="assets/v2s.jpg" data-cap="This is my favourite reel 🥹">
+        <span class="sticker">💞</span>
+        <div class="pic">
+          <img src="assets/v2s.jpg" alt="Shivangi video" loading="lazy">
+          <span class="vid-tag">▶ VIDEO</span>
+          <div class="play-badge">▶</div>
+        </div>
+        <div class="cap">this is my favourite reel 🥹</div>
+      </div>
+      <div class="gcard reveal" data-type="video" data-src="assets/v3.mp4" data-poster="assets/v3s.jpg" data-cap="POV: I’m smiling at my phone">
+        <span class="sticker">😋</span>
+        <div class="pic">
+          <img src="assets/v3s.jpg" alt="Shivangi video" loading="lazy">
+          <span class="vid-tag">▶ VIDEO</span>
+          <div class="play-badge">▶</div>
+        </div>
+        <div class="cap">POV: I’m smiling at my phone</div>
+      </div>
+      <div class="gcard reveal" data-type="img" data-src="assets/p5.jpg" data-cap="Stop being so cute pls (jk never stop)">
+        <span class="sticker">🫶</span>
+        <div class="pic"><img src="assets/p5.jpg" alt="Shivangi" loading="lazy"></div>
+        <div class="cap">stop being so cute pls 🥹</div>
+      </div>
+      <div class="gcard reveal" data-type="img" data-src="assets/p6.jpg" data-cap="My heart did a lil flip 🦋">
+        <span class="sticker">🦋</span>
+        <div class="pic"><img src="assets/p6.jpg" alt="Shivangi" loading="lazy"></div>
+        <div class="cap">my heart did a lil flip 🦋</div>
+      </div>
+      <div class="gcard reveal wide" data-type="img" data-src="assets/p7.jpg" data-cap="The prettiest girl, no debate 💘">
+        <span class="sticker">👑</span>
+        <div class="pic"><img src="assets/p7.jpg" alt="Shivangi" loading="lazy"></div>
+        <div class="cap">the prettiest girl, no debate 💘</div>
+      </div>
+      <div class="gcard reveal" data-type="video" data-src="assets/v4.mp4" data-poster="assets/v4s.jpg" data-cap="Evidence: she’s adorable">
+        <span class="sticker">🎥</span>
+        <div class="pic">
+          <img src="assets/v4s.jpg" alt="Shivangi video" loading="lazy">
+          <span class="vid-tag">▶ VIDEO</span>
+          <div class="play-badge">▶</div>
+        </div>
+        <div class="cap">evidence: she’s adorable 🎥</div>
+      </div>
+      <div class="gcard reveal" data-type="video" data-src="assets/v5.mp4" data-poster="assets/v5s.jpg" data-cap="I could watch this forever ♾️">
+        <span class="sticker">♾️</span>
+        <div class="pic">
+          <img src="assets/v5s.jpg" alt="Shivangi video" loading="lazy">
+          <span class="vid-tag">▶ VIDEO</span>
+          <div class="play-badge">▶</div>
+        </div>
+        <div class="cap">I could watch this forever ♾️</div>
+      </div>
+      <div class="gcard reveal wide" data-type="img" data-src="assets/p10.jpg" data-cap="Bonus Shivangi because one is never enough 💖">
+        <span class="sticker">💝</span>
+        <div class="pic"><img src="assets/p10.jpg" alt="Shivangi" loading="lazy"></div>
+        <div class="cap">bonus Shivangi because one is never enough 💖</div>
+      </div>
+    </div>
+  </section>
+  <!-- REASONS -->
+  <section class="section reveal">
+    <div class="sec-head">
+      <div class="tag">VERY IMPORTANT LIST</div>
+      <h3>Why I love <span class="hl">Shivangi</span></h3>
+      <p>Warning: this list may cause smiling.</p>
+    </div>
+    <div class="reasons-wrap">
+      <div class="reason-bubble" id="reasonBubble">
+        <div class="reason-num" id="reasonNum">REASON 1 OF 12</div>
+        <div class="reason-text" id="reasonText"><span class="emo">🥺</span>You make my bad days 1000x better just by existing.</div>
+      </div>
+      <div class="reason-actions">
+        <button class="cute-btn" id="nextReason" style="font-size:20px;padding:12px 24px">another reason 💌</button>
+        <button class="btn-soft" id="randReason">surprise me 🎲</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUPONS -->
+  <section class="section reveal">
+    <div class="sec-head">
+      <div class="tag">OFFICIAL LOVE COUPONS</div>
+      <h3>Coupons for <span class="hl">Shivangi</span></h3>
+      <p>Tap to redeem. No expiry. No take-backs. I make the rules 😌</p>
+    </div>
+    <div class="coupons" id="coupons">
+      <div class="coupon" onclick="redeem(this)"><span class="c-emo">🤗</span><h4>One BIG hug</h4><p>redeemable anytime, anywhere</p><div class="stamp">REDEEMED 💖</div></div>
+      <div class="coupon" onclick="redeem(this)"><span class="c-emo">🍫</span><h4>Chocolate treat</h4><p>because you deserve sweet things</p><div class="stamp">REDEEMED 💖</div></div>
+      <div class="coupon" onclick="redeem(this)"><span class="c-emo">👑</span><h4>You win the argument</h4><p>yes, even when I’m right (I’m not)</p><div class="stamp">REDEEMED 💖</div></div>
+      <div class="coupon" onclick="redeem(this)"><span class="c-emo">📱</span><h4>Unlimited attention</h4><p>my phone is yours, madam</p><div class="stamp">REDEEMED 💖</div></div>
+      <div class="coupon" onclick="redeem(this)"><span class="c-emo">🍕</span><h4>Food date</h4><p>you pick the place, I pay & smile</p><div class="stamp">REDEEMED 💖</div></div>
+      <div class="coupon" onclick="redeem(this)"><span class="c-emo">🎬</span><h4>Movie night</h4><p>your movie choice (I won’t complain… much)</p><div class="stamp">REDEEMED 💖</div></div>
+    </div>
+  </section>
+
+  <!-- OPEN WHEN LETTERS -->
+  <section class="section reveal">
+    <div class="sec-head">
+      <div class="tag">OPEN WHEN…</div>
+      <h3>Little letters for <span class="hl">you</span></h3>
+      <p>Tap one whenever you need it, Shivangi.</p>
+    </div>
+    <div class="letters">
+      <div class="letter">
+        <div class="letter-head" onclick="toggleLetter(this)"><div class="left"><span>😤</span> Open when you’re mad at me</div><span class="arr">▼</span></div>
+        <div class="letter-body"><p>Okay listen… I’m probably stupid. I’m sorryyy 🥺 Please forgive me? I’ll bring snacks, give hugs, and accept that you’re always right. (But also you look cute when you’re angry. Don’t kill me.)</p><div class="sig">— your idiot 💗</div></div>
+      </div>
+      <div class="letter">
+        <div class="letter-head" onclick="toggleLetter(this)"><div class="left"><span>🥺</span> Open when you miss me</div><span class="arr">▼</span></div>
+        <div class="letter-body"><p>I miss you more. Yes, more. Don’t argue. Close your eyes and imagine a big warm hug from me. Now come text me because I’m probably missing you too like a clingy potato.</p><div class="sig">— missing you extra 💗</div></div>
+      </div>
+      <div class="letter">
+        <div class="letter-head" onclick="toggleLetter(this)"><div class="left"><span>😔</span> Open when you’re sad</div><span class="arr">▼</span></div>
+        <div class="letter-body"><p>Hey beautiful, bad days happen but you don’t have to handle them alone. You’re stronger than you think, softer than this world deserves, and SO loved by me. I’m always on your team, Shivangi.</p><div class="sig">— your biggest fan 💗</div></div>
+      </div>
+      <div class="letter">
+        <div class="letter-head" onclick="toggleLetter(this)"><div class="left"><span>😴</span> Open when you can’t sleep</div><span class="arr">▼</span></div>
+        <div class="letter-body"><p>Okay close your eyes… imagine us on a cozy blanket, no stress, just vibes and bad jokes. Count cute things: 1. you 2. you 3. also you. Goodnight Shivangi, dream of something sweet 🌙</p><div class="sig">— sleep well, pretty 💗</div></div>
+      </div>
+      <div class="letter">
+        <div class="letter-head" onclick="toggleLetter(this)"><div class="left"><span>🤭</span> Open when you need a smile</div><span class="arr">▼</span></div>
+        <div class="letter-body"><p>Fun fact: you’re my favourite notification, my favourite person, and my favourite distraction. Also, if being cute was a crime, you’d be in jail forever. And I’d still visit you every day. 😌</p><div class="sig">— your personal clown 💗</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="section reveal">
+    <div class="sec-head">
+      <div class="tag">SHIVANGI QUIZ TIME</div>
+      <h3>How well do you <span class="hl">know us?</span></h3>
+      <p>There is only one correct vibe: cute.</p>
+    </div>
+    <div class="quiz-card">
+      <div class="qcount" id="qcount">QUESTION 1 / 5</div>
+      <div class="qtext" id="qtext">Who is the cutest person in the whole universe?</div>
+      <div class="qopts" id="qopts"></div>
+      <div class="qfeedback" id="qfeedback"></div>
+      <button class="btn-soft qnext" id="qnext">next question →</button>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="section reveal">
+    <div class="final-card">
+      <h3>One last thing, <span class="name">Shivangi</span>… 💌</h3>
+      <p>I didn’t make this to be perfect. I made it because <b>you</b> are my favourite person and you deserve cute things, random surprises, and someone who chooses you every day.</p>
+      <p>Thank you for being you — your laugh, your drama, your cuteness, your everything. Life is honestly way more fun with you in it.</p>
+      <div class="big">So… will you keep being my favourite human forever? 🥺💗</div>
+      <button class="cute-btn" id="foreverBtn">YES, obviously 💞</button>
+      <div id="foreverMsg" style="min-height:60px;margin-top:16px;font-size:20px;font-weight:800;color:var(--pink2);line-height:1.4"></div>
+      <div class="sig-name">made with love, just for you ♡</div>
+      <button class="again" onclick="window.scrollTo({top:0,behavior:'smooth'})">see it all again ↑</button>
+    </div>
+  </section>
+
+  <div class="footer">Happy New Year 2027, Shivangi 🌷<br>this little website is yours forever</div>
+</main>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <div class="lb-inner">
+    <button class="lb-x" id="lbClose">×</button>
+    <div id="lbMedia"></div>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+</div>
+
+<script>
+/* ============ FLOATING STICKERS ============ */
+const stickers = document.getElementById('stickers');
+const ems = ['💗','✨','🌸','💖','🧸','🦋','💞','🌷','💕','⭐'];
+for(let i=0;i<18;i++){
+  const s=document.createElement('span');
+  s.textContent=ems[i%ems.length];
+  s.style.left=Math.random()*100+'%';
+  s.style.fontSize=(16+Math.random()*20)+'px';
+  s.style.animationDuration=(10+Math.random()*14)+'s';
+  s.style.animationDelay=(-Math.random()*18)+'s';
+  stickers.appendChild(s);
+}
+
+/* ============ CONFETTI ============ */
+const canvas=document.getElementById('confetti');
+const ctx=canvas.getContext('2d');
+let pieces=[],animId=null;
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+resize(); addEventListener('resize',resize);
+const colors=['#ff6fa5','#ff9ec0','#ffd36e','#c9a7ff','#aeead7','#ffffff','#ffb3cf'];
+function burst(x,y,n=120){
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2, sp=2+Math.random()*8;
+    pieces.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-4,g:.16+Math.random()*.08,s:6+Math.random()*8,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.25,c:colors[Math.floor(Math.random()*colors.length)],life:1,shape:Math.random()>.5?'rect':'heart'});
+  }
+  if(!animId) animate();
+}
+function drawHeart(x,y,s,c,a){
+  ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.globalAlpha=Math.max(0,1);ctx.fillStyle=c;ctx.beginPath();
+  const t=s*0.3;
+  ctx.moveTo(0,t);
+  ctx.bezierCurveTo(0,0,-s/2,0,-s/2,t);
+  ctx.bezierCurveTo(-s/2,(s+t)/2,0,(s+t)/1.2,0,s);
+  ctx.bezierCurveTo(0,(s+t)/1.2,s/2,(s+t)/2,s/2,t);
+  ctx.bezierCurveTo(s/2,0,0,0,0,t);
+  ctx.fill();ctx.restore();
+}
+function animate(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  pieces=pieces.filter(p=>p.life>0);
+  for(const p of pieces){
+    p.x+=p.vx; p.y+=p.vy; p.vy+=p.g; p.vx*=.99; p.r+=p.vr; p.life-=.008;
+    ctx.save(); ctx.globalAlpha=Math.max(0,p.life);
+    if(p.shape==='rect'){ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);ctx.restore();}
+    else{ctx.restore(); ctx.globalAlpha=Math.max(0,p.life); drawHeart(p.x,p.y,p.s*0.7,p.c,p.r); ctx.globalAlpha=1;}
+  }
+  if(pieces.length) animId=requestAnimationFrame(animate); else {animId=null; ctx.clearRect(0,0,innerWidth,innerHeight);}
+}
+
+/* ============ MUSIC (simple cute melody) ============ */
+let audioCtx=null, musicOn=false, musicTimer=null, noteIndex=0;
+const melody=[
+  {n:523.25,d:.22},{n:659.25,d:.22},{n:783.99,d:.22},{n:1046.5,d:.35},
+  {n:987.77,d:.2},{n:783.99,d:.25},{n:659.25,d:.35},
+  {n:587.33,d:.22},{n:698.46,d:.22},{n:880,d:.22},{n:1046.5,d:.35},
+  {n:987.77,d:.2},{n:880,d:.25},{n:783.99,d:.45},
+  {n:523.25,d:.2},{n:659.25,d:.2},{n:783.99,d:.2},{n:880,d:.25},{n:783.99,d:.2},{n:659.25,d:.45}
+];
+function playNote(freq,dur){
+  if(!audioCtx) return;
+  const t=audioCtx.currentTime;
+  const o=audioCtx.createOscillator();
+  const g=audioCtx.createGain();
+  o.type='sine'; o.frequency.setValueAtTime(freq,t);
+  const o2=audioCtx.createOscillator(); const g2=audioCtx.createGain();
+  o2.type='triangle'; o2.frequency.setValueAtTime(freq*2,t); g2.gain.setValueAtTime(0.0001,t);
+  g2.gain.exponentialRampToValueAtTime(0.03,t+.02); g2.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(0.12,t+.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); o2.connect(g2); g.connect(audioCtx.destination); g2.connect(audioCtx.destination);
+  o.start(t); o2.start(t); o.stop(t+dur+.05); o2.stop(t+dur+.05);
+}
+function scheduleMusic(){
+  if(!musicOn) return;
+  const step=melody[noteIndex%melody.length];
+  playNote(step.n,step.d*1.6);
+  noteIndex++;
+  musicTimer=setTimeout(scheduleMusic, step.d*1000*1.25);
+}
+function startMusic(){
+  try{
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    musicOn=true; document.getElementById('musicBtn').classList.add('playing');
+    document.getElementById('musicLabel').textContent='music on';
+    clearTimeout(musicTimer); scheduleMusic();
+  }catch(e){}
+}
+function stopMusic(){
+  musicOn=false; clearTimeout(musicTimer);
+  document.getElementById('musicBtn').classList.remove('playing');
+  document.getElementById('musicLabel').textContent='music off';
+}
+document.getElementById('musicBtn').addEventListener('click',()=>{musicOn?stopMusic():startMusic()});
+
+/* ============ ENTRY ============ */
+const entry=document.getElementById('entry');
+const main=document.getElementById('main');
+document.getElementById('enterBtn').addEventListener('click',()=>{
+  burst(innerWidth/2, innerHeight/2, 180);
+  startMusic();
+  entry.classList.add('gone');
+  main.classList.add('show');
+  document.getElementById('topbar').classList.add('show');
+  setTimeout(()=>burst(innerWidth*0.25, innerHeight*0.35, 70), 300);
+  setTimeout(()=>burst(innerWidth*0.75, innerHeight*0.35, 70), 550);
+  setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),100);
+});
+
+/* ============ REVEAL ============ */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ============ METER ============ */
+let meter=8;
+const meterFill=document.getElementById('meterFill');
+const meterPct=document.getElementById('meterPct');
+const meterStatus=document.getElementById('meterStatus');
+const meterMsgs=[
+  [15,'Cute detected. 🙂','nothing unusual... yet'],
+  [30,'Very cute! 🥰','ok this is getting dangerous'],
+  [50,'SUPER cute!! 💖','scientists are sweating'],
+  [75,'TOO CUTE TO HANDLE 😭','system overheating...'],
+  [95,'CRITICAL CUTENESS LEVEL 🚨','protect this girl at all costs'],
+  [120,'ERROR 404: LIMIT NOT FOUND 💥','Shivangi broke the meter!!!'],
+  [150,'BEYOND HUMAN MEASUREMENT 👑','she is literally the cutest ever'],
+  [200,'INFINITY% CUTE ♾️💗','yep. makes sense. it’s Shivangi.']
+];
+let msgIndex=0;
+function setMeter(val, msg, sub){
+  meter=val;
+  const visual=Math.min(val,130);
+  meterFill.style.width=Math.min(visual,100)+'%';
+  meterPct.textContent=val+'%';
+  meterStatus.innerHTML=msg + (sub?`<small>(${sub})</small>`:'');
+  const mr=meterFill.getBoundingClientRect(); burst(mr.left+mr.width/2, mr.top, 40);
+}
+document.getElementById('meterBtn').addEventListener('click',()=>{
+  const m=meterMsgs[Math.min(msgIndex, meterMsgs.length-1)];
+  setMeter(m[0],m[1],m[2]);
+  msgIndex++;
+  if(msgIndex>meterMsgs.length-1) msgIndex=meterMsgs.length-1;
+});
+document.getElementById('meterMax').addEventListener('click',()=>{
+  setMeter(999,'MAXIMUM SHIVANGI CUTENESS!!! 💞👑✨','ok yeah the meter is officially broken');
+  burst(innerWidth/2, innerHeight*0.4, 160);
+});
+
+/* ============ GALLERY LIGHTBOX ============ */
+const lb=document.getElementById('lightbox');
+const lbMedia=document.getElementById('lbMedia');
+const lbCap=document.getElementById('lbCap');
+function closeLb(){ lb.classList.remove('show'); lbMedia.innerHTML=''; }
+document.getElementById('lbClose').addEventListener('click',closeLb);
+lb.addEventListener('click',(e)=>{ if(e.target===lb) closeLb(); });
+document.querySelectorAll('.gcard').forEach(card=>{
+  card.addEventListener('click',()=>{
+    const type=card.dataset.type;
+    const src=card.dataset.src;
+    const cap=card.dataset.cap||'';
+    lbCap.textContent=cap;
+    if(type==='video'){
+      lbMedia.innerHTML=`<video src="${src}" controls autoplay playsinline style="width:100%;max-height:74vh;border-radius:20px;background:#000"></video>`;
+    }else{
+      lbMedia.innerHTML=`<img src="${src}" alt="Shivangi">`;
+    }
+    lb.classList.add('show');
+    burst(innerWidth/2, innerHeight/2, 30);
+  });
+});
+
+/* ============ REASONS ============ */
+const reasons=[
+  ["🥺","You make my bad days 1000x better just by existing."],
+  ["😂","You’re funny even when you’re not trying (and extra funny when you are)."],
+  ["🌸","You’re literally the prettiest girl ever. Like, unfair."],
+  ["🤍","You care in a way that makes everything feel safe."],
+  ["😤","You’re cute even when you’re angry. Especially when you’re angry."],
+  ["✨","You make normal moments feel special."],
+  ["🧸","Talking to you is my favourite part of any day."],
+  ["🙈","You’re a little dramatic but it’s okay because you’re MY dramatic."],
+  ["💪","You’re stronger than you realize and I’m so proud of you."],
+  ["🎀","Your vibe is just… *chef’s kiss*."],
+  ["🏠","You feel like home to me, Shivangi."],
+  ["♾️","And honestly… I just love YOU. All of you. Always."]
+];
+let rIndex=0;
+function showReason(i){
+  rIndex=(i+reasons.length)%reasons.length;
+  document.getElementById('reasonNum').textContent=`REASON ${rIndex+1} OF ${reasons.length}`;
+  document.getElementById('reasonText').innerHTML=`<span class="emo">${reasons[rIndex][0]}</span>${reasons[rIndex][1]}`;
+  const b=document.getElementById('reasonBubble');
+  b.style.transform='scale(.96)'; b.style.opacity='.6';
+  setTimeout(()=>{b.style.transform='scale(1)'; b.style.opacity='1';},120);
+}
+document.getElementById('nextReason').addEventListener('click',()=>{ showReason(rIndex+1); burst(innerWidth/2, document.getElementById('reasonBubble').getBoundingClientRect().top+80, 25); });
+document.getElementById('randReason').addEventListener('click',()=>{ showReason(Math.floor(Math.random()*reasons.length)); burst(innerWidth/2, document.getElementById('reasonBubble').getBoundingClientRect().top+80, 25); });
+
+/* ============ COUPONS ============ */
+function redeem(el){
+  if(el.classList.contains('used')) return;
+  el.classList.add('used');
+  const r=el.getBoundingClientRect();
+  burst(r.left+r.width/2, r.top+r.height/2, 45);
+  popHeart(r.left+r.width/2, r.top);
+}
+window.redeem=redeem;
+
+function popHeart(x,y){
+  const h=document.createElement('div');
+  h.className='pop-heart';
+  h.textContent=['💖','💗','💕','✨','🥰'][Math.floor(Math.random()*5)];
+  h.style.left=x+'px'; h.style.top=y+'px';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),1200);
+}
+
+/* ============ LETTERS ============ */
+function toggleLetter(head){
+  const item=head.parentElement;
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.letter').forEach(l=>l.classList.remove('open'));
+  if(!wasOpen){ item.classList.add('open'); burst(head.getBoundingClientRect().left+120, head.getBoundingClientRect().top+30, 18); }
+}
+window.toggleLetter=toggleLetter;
+
+/* ============ QUIZ ============ */
+const quiz=[
+  {q:"Who is the cutest person in the whole universe?", opts:["Some random celebrity","Obviously Shivangi 💅","A potato","Me (lol no)"], correct:1, msg:"CORRECT. This was the easiest question ever 😌"},
+  {q:"What happens when Shivangi smiles?", opts:["Nothing","The world becomes 100x better","My brain stops working","Both B and C"], correct:3, msg:"YES. Both. My brain = gone. World = better. 💗"},
+  {q:"Who is always right in this relationship?", opts:["Me","Google","Shivangi (obviously)","The neighbour’s cat"], correct:2, msg:"Correct answer. I have learned my lesson. 👑"},
+  {q:"What should Shivangi get every day?", opts:["Lots of love","Good food","Hugs & kisses","ALL OF THE ABOVE"], correct:3, msg:"Ding ding ding! She deserves EVERYTHING. 🥺"},
+  {q:"How long will I love Shivangi?", opts:["1 year","Until WiFi dies","Forever and ever ♾️","5-7 business days"], correct:2, msg:"FOREVER. No refunds. No expiry. Only love. ♾️💖"}
+];
+let qi=0, score=0, answered=false;
+function renderQuiz(){
+  answered=false;
+  const q=quiz[qi];
+  document.getElementById('qcount').textContent=`QUESTION ${qi+1} / ${quiz.length}`;
+  document.getElementById('qtext').textContent=q.q;
+  const opts=document.getElementById('qopts'); opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='qopt'; b.textContent=o;
+    b.onclick=()=>answerQuiz(i,b);
+    opts.appendChild(b);
+  });
+  document.getElementById('qfeedback').textContent='';
+  document.getElementById('qnext').style.display='none';
+}
+function answerQuiz(i,btn){
+  if(answered) return; answered=true;
+  const q=quiz[qi];
+  const btns=[...document.querySelectorAll('.qopt')];
+  btns[q.correct].classList.add('good');
+  if(i===q.correct){ score++; burst(btn.getBoundingClientRect().left+100, btn.getBoundingClientRect().top, 30); }
+  else { btn.classList.add('bad'); }
+  document.getElementById('qfeedback').textContent = i===q.correct ? q.msg : "hmm suspicious answer… but okay cute 😤 (correct answer is highlighted)";
+  const next=document.getElementById('qnext');
+  if(qi < quiz.length-1){ next.style.display='inline-block'; next.textContent='next question →'; }
+  else { next.style.display='inline-block'; next.textContent=`see result 🎉`; }
+}
+document.getElementById('qnext').addEventListener('click',()=>{
+  if(qi < quiz.length-1){ qi++; renderQuiz(); }
+  else {
+    document.getElementById('qfeedback').textContent = `Quiz complete! You got ${score}/${quiz.length}. Which means you’re officially 100% adorable and legally mine. 💘`;
+    burst(innerWidth/2, document.getElementById('qfeedback').getBoundingClientRect().top, 120);
+    document.getElementById('qnext').style.display='none';
+  }
+});
+renderQuiz();
+
+/* ============ FOREVER BUTTON ============ */
+const foreverMsgs=[
+  "YAYYYYY!! Best decision ever 😭💗",
+  "Correct answer! You’re stuck with me now 😌",
+  "Ok deal. Forever means FOREVER. No returns. ♾️",
+  "I LOVE YOU SHIVANGI!!! 💖💖💖"
+];
+let fCount=0;
+document.getElementById('foreverBtn').addEventListener('click',()=>{
+  burst(innerWidth/2, innerHeight*0.65, 180);
+  document.getElementById('foreverMsg').textContent=foreverMsgs[Math.min(fCount,foreverMsgs.length-1)];
+  fCount++;
+  if(fCount>=2) document.getElementById('foreverBtn').textContent="YES AGAINNN 💞";
+});
+</script>
+</body>
+</html>
